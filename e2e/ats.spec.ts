@@ -215,7 +215,9 @@ test('search page advisor: matches, levels, gaps, and the board sorted by match'
   await expect(advisor.getByText('Levels to target')).toBeVisible();
   // An experienced resume isn't steered to student postings.
   await expect(advisor.locator('ol').nth(1).getByText(/Co-op Student/)).toHaveCount(0);
-  await expect(advisor.getByText(/About 4.7 years of dated experience/)).toBeVisible();
+  // The sample resume has a "– Present" role, so the exact figure grows with
+  // the calendar (4.7 in Oct 2026). Assert the range, not a value that expires.
+  await expect(advisor.getByText(/About (?:[4-9]|\d{2})(?:\.\d)? years of dated experience/)).toBeVisible();
   const matchRows = advisor.locator('ol').nth(1).locator('li');
   expect(await matchRows.count()).toBeGreaterThan(3);
 
